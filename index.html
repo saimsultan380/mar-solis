@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mar Solis - Obras Clone</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="brand">Mar Solis</div>
+        <div class="nav-group desktop-only">
+            <nav class="nav-links">
+                <a href="#" class="active">Artworks</a>
+                <a href="#">Artist</a>
+                <a href="#">Agenda</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="lang-switch">ENG | ESP</div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">Menu</button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+        <div class="mobile-menu-header">
+            <div class="brand">Mar Solis</div>
+            <button class="mobile-menu-close" id="mobile-menu-close">Close</button>
+        </div>
+
+        <nav class="mobile-nav-links">
+            <a href="#">Artworks</a>
+            <a href="#">Artist</a>
+            <a href="#">Agenda</a>
+        </nav>
+
+        <div class="mobile-lang-switch">ENG | ESP</div>
+
+        <div class="mobile-contact-info">
+            <p>(+34) 696 246 089</p>
+            <p>marsolis@gmail.com</p>
+        </div>
+
+        <div class="mobile-social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Linkedin</a>
+            <a href="#">Youtube</a>
+        </div>
+    </div>
+
+    <!-- Sub-Header / Filter -->
+    <div class="subheader">
+        <div class="search-container">
+            <svg class="search-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search artworks...">
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="drawing">Drawing</button>
+            <button class="filter-btn" data-category="sculpture">Sculpture</button>
+            <button class="filter-btn" data-category="photography">Photography</button>
+            <button class="filter-btn" data-category="performance">Performance</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="gallery-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- List items will be injected by JS -->
+        </aside>
+
+        <!-- Display Area -->
+        <section class="display-area" id="display-area">
+            <!-- Content Header (Category + Close) -->
+            <div class="content-header" id="content-header" style="display: none;">
+                <span id="content-category" class="content-category-label">ORIGIN</span>
+                <button class="close-btn" id="close-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Artwork View -->
+            <div class="artwork-view" id="artwork-view" style="display: none;">
+                <div class="image-wrapper" id="image-wrapper">
+                    <img src="" alt="" id="art-image" class="art-image">
+                    <button class="expand-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                    </button>
+                    <!-- Cursor-following navigation -->
+                    <div class="cursor-nav" id="cursor-nav">
+                        <span class="nav-text">Next</span>
+                        <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <polyline points="2 2 6 6 2 10"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="art-details">
+                    <div class="art-title-block">
+                        <h2 id="art-title">Space hurricane</h2>
+                    </div>
+                    <div class="art-meta-block">
+                        <p id="art-year">2025</p>
+                        <p id="art-material">Chalk on wood</p>
+                        <p id="art-dimensions">400x100 cm</p>
+                        <p id="art-location">CENTROCENTRO, Madrid</p>
+                        <p id="art-type">Drawing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Overview View -->
+            <div class="category-view" id="category-view" style="display: none;">
+                <div class="cat-image-wrapper">
+                    <img src="" alt="" id="cat-image" class="cat-image">
+                    <div class="view-gallery-text">view gallery</div>
+                    <button class="expand-icon" id="cat-expand-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="cat-content-grid">
+                    <div class="cat-text-col">
+                        <p id="cat-description" class="cat-description"></p>
+                        <div class="cat-meta">
+                            <p class="cat-link-row">Project website: <a href="#" id="cat-web-link-en"
+                                    target="_blank"></a></p>
+                            <p class="cat-link-row">Web del Proyecto: <a href="#" id="cat-web-link-es"
+                                    target="_blank"></a></p>
+                            <p id="cat-year" class="cat-year"></p>
+                        </div>
+                    </div>
+                    <div class="cat-action-col">
+                        <button id="see-artworks-btn" class="see-artworks-btn">
+                            See Artworks
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M7 17L17 7"></path>
+                                <path d="M7 7h10v10"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State Placeholder (optional) -->
+            <div id="empty-state"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

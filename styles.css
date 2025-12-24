@@ -305,8 +305,8 @@ body {
 
 .category-title {
     font-family: Manrope, sans-serif;
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 24px;
     color: rgb(0, 0, 0);
     text-transform: uppercase;
@@ -314,6 +314,12 @@ body {
     /* Tighter spacing */
     letter-spacing: 0.8px;
     /* More letter spacing */
+}
+
+@media (max-width: 768px) {
+    .category-title {
+        font-size: 16px;
+    }
 }
 
 .art-item {
@@ -887,7 +893,10 @@ body {
     }
 
     .category-title {
-        font-size: 14px;
+        font-size: 16px;
+        /* Larger on mobile */
+        font-weight: 700;
+        /* Bolder */
         color: #333;
         margin-bottom: 1rem;
         display: flex;
